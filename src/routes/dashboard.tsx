@@ -1,11 +1,15 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
 
-import { DashboardView } from '#/components/DashboardView'
+import { DashboardShell } from '#/components/dashboard/shell'
 
 export const Route = createFileRoute('/dashboard')({
-  component: DashboardRoute,
+  component: DashboardLayout,
 })
 
-function DashboardRoute() {
-  return <DashboardView />
+function DashboardLayout() {
+  return (
+    <DashboardShell>
+      <Outlet />
+    </DashboardShell>
+  )
 }

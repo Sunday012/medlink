@@ -51,7 +51,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   })
-  const isAuthRoute = pathname === '/login' || pathname === '/signup'
+  const hideChrome =
+    pathname === '/login' ||
+    pathname === '/signup' ||
+    pathname === '/dashboard' ||
+    pathname.startsWith('/dashboard/')
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -61,9 +65,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
         <QueryClientProvider client={queryClient}>
-          {!isAuthRoute && <Header />}
+          {!hideChrome && <Header />}
           {children}
-          {!isAuthRoute && <Footer />}
+          {!hideChrome && <Footer />}
           <TanStackDevtools
             config={{
               position: 'bottom-right',

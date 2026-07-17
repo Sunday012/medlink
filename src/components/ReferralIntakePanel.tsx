@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 import { z } from 'zod'
-import { AlertTriangle, Loader2, QrCode, Sparkles } from 'lucide-react'
+import { AlertTriangle, Loader2, QrCode } from 'lucide-react'
 
 import {
   createPatient,
@@ -157,9 +157,6 @@ export function ReferralIntakePanel({
             work forward.
           </p>
         </div>
-        <span className="grid size-11 place-items-center rounded-md bg-primary/10 text-primary">
-          <Sparkles size={20} />
-        </span>
       </div>
 
       <form

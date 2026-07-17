@@ -14,8 +14,14 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as DemoTableRouteImport } from './routes/demo/table'
+import { Route as DashboardSyncRouteImport } from './routes/dashboard/sync'
+import { Route as DashboardReferralsRouteImport } from './routes/dashboard/referrals'
+import { Route as DashboardOperationsRouteImport } from './routes/dashboard/operations'
+import { Route as DashboardFacilitiesRouteImport } from './routes/dashboard/facilities'
+import { Route as DashboardDispatchRouteImport } from './routes/dashboard/dispatch'
 import { Route as DemoFormSimpleRouteImport } from './routes/demo/form.simple'
 import { Route as DemoFormAddressRouteImport } from './routes/demo/form.address'
 
@@ -44,6 +50,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
   id: '/demo/tanstack-query',
   path: '/demo/tanstack-query',
@@ -53,6 +64,31 @@ const DemoTableRoute = DemoTableRouteImport.update({
   id: '/demo/table',
   path: '/demo/table',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardSyncRoute = DashboardSyncRouteImport.update({
+  id: '/sync',
+  path: '/sync',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardReferralsRoute = DashboardReferralsRouteImport.update({
+  id: '/referrals',
+  path: '/referrals',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardOperationsRoute = DashboardOperationsRouteImport.update({
+  id: '/operations',
+  path: '/operations',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardFacilitiesRoute = DashboardFacilitiesRouteImport.update({
+  id: '/facilities',
+  path: '/facilities',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardDispatchRoute = DashboardDispatchRouteImport.update({
+  id: '/dispatch',
+  path: '/dispatch',
+  getParentRoute: () => DashboardRoute,
 } as any)
 const DemoFormSimpleRoute = DemoFormSimpleRouteImport.update({
   id: '/demo/form/simple',
@@ -68,22 +104,33 @@ const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/dashboard': typeof DashboardRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/dashboard/dispatch': typeof DashboardDispatchRoute
+  '/dashboard/facilities': typeof DashboardFacilitiesRoute
+  '/dashboard/operations': typeof DashboardOperationsRoute
+  '/dashboard/referrals': typeof DashboardReferralsRoute
+  '/dashboard/sync': typeof DashboardSyncRoute
   '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/dashboard/': typeof DashboardIndexRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/dashboard/dispatch': typeof DashboardDispatchRoute
+  '/dashboard/facilities': typeof DashboardFacilitiesRoute
+  '/dashboard/operations': typeof DashboardOperationsRoute
+  '/dashboard/referrals': typeof DashboardReferralsRoute
+  '/dashboard/sync': typeof DashboardSyncRoute
   '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/dashboard': typeof DashboardIndexRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
 }
@@ -91,11 +138,17 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/dashboard': typeof DashboardRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/dashboard/dispatch': typeof DashboardDispatchRoute
+  '/dashboard/facilities': typeof DashboardFacilitiesRoute
+  '/dashboard/operations': typeof DashboardOperationsRoute
+  '/dashboard/referrals': typeof DashboardReferralsRoute
+  '/dashboard/sync': typeof DashboardSyncRoute
   '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/dashboard/': typeof DashboardIndexRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
 }
@@ -107,19 +160,30 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/login'
     | '/signup'
+    | '/dashboard/dispatch'
+    | '/dashboard/facilities'
+    | '/dashboard/operations'
+    | '/dashboard/referrals'
+    | '/dashboard/sync'
     | '/demo/table'
     | '/demo/tanstack-query'
+    | '/dashboard/'
     | '/demo/form/address'
     | '/demo/form/simple'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/dashboard'
     | '/login'
     | '/signup'
+    | '/dashboard/dispatch'
+    | '/dashboard/facilities'
+    | '/dashboard/operations'
+    | '/dashboard/referrals'
+    | '/dashboard/sync'
     | '/demo/table'
     | '/demo/tanstack-query'
+    | '/dashboard'
     | '/demo/form/address'
     | '/demo/form/simple'
   id:
@@ -129,8 +193,14 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/login'
     | '/signup'
+    | '/dashboard/dispatch'
+    | '/dashboard/facilities'
+    | '/dashboard/operations'
+    | '/dashboard/referrals'
+    | '/dashboard/sync'
     | '/demo/table'
     | '/demo/tanstack-query'
+    | '/dashboard/'
     | '/demo/form/address'
     | '/demo/form/simple'
   fileRoutesById: FileRoutesById
@@ -138,7 +208,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  DashboardRoute: typeof DashboardRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
   LoginRoute: typeof LoginRoute
   SignupRoute: typeof SignupRoute
   DemoTableRoute: typeof DemoTableRoute
@@ -184,6 +254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/demo/tanstack-query': {
       id: '/demo/tanstack-query'
       path: '/demo/tanstack-query'
@@ -197,6 +274,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/demo/table'
       preLoaderRoute: typeof DemoTableRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/sync': {
+      id: '/dashboard/sync'
+      path: '/sync'
+      fullPath: '/dashboard/sync'
+      preLoaderRoute: typeof DashboardSyncRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/referrals': {
+      id: '/dashboard/referrals'
+      path: '/referrals'
+      fullPath: '/dashboard/referrals'
+      preLoaderRoute: typeof DashboardReferralsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/operations': {
+      id: '/dashboard/operations'
+      path: '/operations'
+      fullPath: '/dashboard/operations'
+      preLoaderRoute: typeof DashboardOperationsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/facilities': {
+      id: '/dashboard/facilities'
+      path: '/facilities'
+      fullPath: '/dashboard/facilities'
+      preLoaderRoute: typeof DashboardFacilitiesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/dispatch': {
+      id: '/dashboard/dispatch'
+      path: '/dispatch'
+      fullPath: '/dashboard/dispatch'
+      preLoaderRoute: typeof DashboardDispatchRouteImport
+      parentRoute: typeof DashboardRoute
     }
     '/demo/form/simple': {
       id: '/demo/form/simple'
@@ -215,10 +327,32 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface DashboardRouteChildren {
+  DashboardDispatchRoute: typeof DashboardDispatchRoute
+  DashboardFacilitiesRoute: typeof DashboardFacilitiesRoute
+  DashboardOperationsRoute: typeof DashboardOperationsRoute
+  DashboardReferralsRoute: typeof DashboardReferralsRoute
+  DashboardSyncRoute: typeof DashboardSyncRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardDispatchRoute: DashboardDispatchRoute,
+  DashboardFacilitiesRoute: DashboardFacilitiesRoute,
+  DashboardOperationsRoute: DashboardOperationsRoute,
+  DashboardReferralsRoute: DashboardReferralsRoute,
+  DashboardSyncRoute: DashboardSyncRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  DashboardRoute: DashboardRoute,
+  DashboardRoute: DashboardRouteWithChildren,
   LoginRoute: LoginRoute,
   SignupRoute: SignupRoute,
   DemoTableRoute: DemoTableRoute,
